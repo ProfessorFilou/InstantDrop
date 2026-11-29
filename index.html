@@ -4,17 +4,15 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Instant-Drop · Clean Glass</title>
-  <link rel="preconnect" href="https://googleapis.com">
-  <link rel="preconnect" href="https://gstatic.com" crossorigin>
-  <link href="https://googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com"></script>
   <script src="https://jsdelivr.net"></script>
   <style>
     :root {
-      --bg-base: #eef2f7;
-      --glass: rgba(255, 255, 255, 0.68);
-      --glass-inner: rgba(255, 255, 255, 0.55);
-      --glass-card: rgba(255, 255, 255, 0.85);
-      --border-light: rgba(255, 255, 255, 0.85);
+      --bg: #eef2f7;
+      --glass: rgba(255, 255, 255, 0.72);
+      --glass-inner: rgba(255, 255, 255, 0.58);
+      --glass-card: rgba(255, 255, 255, 0.9);
+      --border-light: rgba(255, 255, 255, 0.9);
       --border-subtle: rgba(15, 23, 42, 0.08);
       --text: #0f172a;
       --text-secondary: #475569;
@@ -26,21 +24,15 @@
       --emerald-bg: rgba(16, 185, 129, 0.14);
       --amber: #d97706;
       --amber-bg: rgba(245, 158, 11, 0.12);
-      --radius-xl: 26px;
+      --radius-xl: 24px;
       --radius-lg: 16px;
       --radius-md: 11px;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      -webkit-font-smoothing: antialiased;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; -webkit-font-smoothing: antialiased; }
 
     body {
-      background-color: var(--bg-base);
+      background-color: var(--bg);
       background-image:
         radial-gradient(at 10% 15%, rgba(199, 210, 254, 0.75) 0px, transparent 50%),
         radial-gradient(at 88% 12%, rgba(186, 230, 253, 0.7) 0px, transparent 48%),
@@ -51,16 +43,16 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 1.75rem;
+      padding: 1.5rem;
     }
 
     .workspace {
       width: 100%;
-      max-width: 1340px;
+      max-width: 1320px;
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 1.35rem;
-      height: 620px;
+      gap: 1.25rem;
+      height: 610px;
     }
 
     @media (max-width: 720px) {
@@ -70,15 +62,12 @@
 
     .block {
       background: var(--glass);
-      backdrop-filter: blur(32px) saturate(160%);
-      -webkit-backdrop-filter: blur(32px) saturate(160%);
+      backdrop-filter: blur(28px) saturate(150%);
+      -webkit-backdrop-filter: blur(28px) saturate(150%);
       border: 1px solid var(--border-light);
-      box-shadow:
-        0 20px 50px rgba(15, 23, 42, 0.06),
-        0 1px 3px rgba(15, 23, 42, 0.04),
-        inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.9);
       border-radius: var(--radius-xl);
-      padding: 1.45rem;
+      padding: 1.4rem;
       display: flex;
       flex-direction: column;
       min-width: 0;
@@ -89,215 +78,59 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding-bottom: 0.95rem;
-      margin-bottom: 1.15rem;
+      padding-bottom: 0.9rem;
+      margin-bottom: 1.1rem;
       border-bottom: 1px solid var(--border-subtle);
       gap: 0.5rem;
     }
 
-    .block-title {
-      font-size: 0.92rem;
-      font-weight: 600;
-      letter-spacing: -0.015em;
-      color: var(--text);
-      display: flex;
-      align-items: center;
-      gap: 0.55rem;
-      white-space: nowrap;
-    }
+    .block-title { font-size: 0.92rem; font-weight: 600; display: flex; align-items: center; gap: 0.5rem; white-space: nowrap; }
+    .brand-icon { width: 26px; height: 26px; border-radius: 8px; background: linear-gradient(135deg, #4f46e5, #6366f1); display: grid; place-items: center; flex-shrink: 0; }
 
-    .brand-icon {
-      width: 28px;
-      height: 28px;
-      border-radius: 9px;
-      background: linear-gradient(135deg, #4f46e5, #6366f1);
-      display: grid;
-      place-items: center;
-      box-shadow: 0 6px 14px rgba(79, 70, 229, 0.25);
-      flex-shrink: 0;
-    }
-    .status-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.4rem;
-      padding: 0.28rem 0.7rem;
-      border-radius: 999px;
-      font-size: 0.73rem;
-      font-weight: 600;
-      background: var(--amber-bg);
-      color: var(--amber);
-      white-space: nowrap;
-    }
-
+    .status-pill { display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.26rem 0.65rem; border-radius: 999px; font-size: 0.72rem; font-weight: 600; background: var(--amber-bg); color: var(--amber); white-space: nowrap; }
     .status-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--amber); }
     .status-pill.connected { background: var(--emerald-bg); color: var(--emerald); }
     .status-pill.connected .status-dot { background: var(--emerald); }
 
-    .connect-body { flex: 1; display: flex; flex-direction: column; justify-content: space-between; gap: 1rem; }
-    .qr-wrap { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 0.85rem; }
+    .connect-body { flex: 1; display: flex; flex-direction: column; justify-content: space-between; gap: 0.9rem; }
+    .qr-wrap { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 0.75rem; }
+    .qr-frame { background: #fff; padding: 12px; border-radius: 16px; border: 1px solid var(--border-subtle); box-shadow: 0 8px 22px rgba(15, 23, 42, 0.06); display: grid; place-items: center; min-width: 148px; min-height: 148px; }
+    .qr-frame svg { display: block; width: 124px; height: 124px; }
+    .hint-text { font-size: 0.79rem; color: var(--text-secondary); line-height: 1.4; max-width: 230px; }
 
-    .qr-frame {
-      background: #ffffff;
-      padding: 13px;
-      border-radius: 18px;
-      border: 1px solid var(--border-subtle);
-      box-shadow: 0 10px 26px rgba(15, 23, 42, 0.06);
-      display: grid;
-      place-items: center;
-      min-width: 154px;
-      min-height: 154px;
-    }
-    .qr-frame svg { display: block; width: 128px; height: 128px; }
-
-    .hint-text { font-size: 0.8rem; color: var(--text-secondary); line-height: 1.45; max-width: 235px; }
-
-    .pin-box {
-      background: var(--glass-inner);
-      border: 1px solid var(--border-light);
-      box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.03);
-      border-radius: var(--radius-lg);
-      padding: 0.9rem;
-      display: flex;
-      flex-direction: column;
-      gap: 0.5rem;
-    }
-
+    .pin-box { background: var(--glass-inner); border: 1px solid var(--border-light); border-radius: var(--radius-lg); padding: 0.85rem; display: flex; flex-direction: column; gap: 0.45rem; }
     .pin-label { font-size: 0.68rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.06em; font-weight: 600; }
-    .pin-display { font-size: 1.4rem; font-weight: 700; letter-spacing: 0.22em; color: var(--text); font-variant-numeric: tabular-nums; }
-    .pin-join-row { display: flex; gap: 0.45rem; margin-top: 0.15rem; }
+    .pin-display { font-size: 1.35rem; font-weight: 700; letter-spacing: 0.2em; color: var(--text); }
+    .pin-join-row { display: flex; gap: 0.45rem; }
 
-    .input-field {
-      flex: 1;
-      min-width: 0;
-      background: #ffffff;
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-md);
-      padding: 0.48rem 0.72rem;
-      color: var(--text);
-      font-size: 0.82rem;
-      outline: none;
-      transition: border-color 0.15s;
-    }
+    .input-field { flex: 1; min-width: 0; background: #fff; border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 0.48rem 0.7rem; color: var(--text); font-size: 0.82rem; outline: none; }
     .input-field:focus { border-color: var(--accent); }
 
-    .send-body { flex: 1; display: flex; flex-direction: column; gap: 0.95rem; transition: opacity 0.25s ease; }
-    .send-body.disabled { opacity: 0.48; pointer-events: none; }
+    .send-body { flex: 1; display: flex; flex-direction: column; gap: 0.9rem; transition: opacity 0.25s ease; }
+    .send-body.disabled { opacity: 0.45; pointer-events: none; }
 
-    .composer {
-      background: var(--glass-inner);
-      border: 1px solid var(--border-light);
-      border-radius: var(--radius-lg);
-      padding: 0.9rem;
-      display: flex;
-      flex-direction: column;
-      box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.03);
-    }
-    .composer:focus-within { border-color: var(--accent); background: rgba(255, 255, 255, 0.78); }
-
-    textarea {
-      width: 100%;
-      background: transparent;
-      border: none;
-      color: var(--text);
-      font-size: 0.88rem;
-      line-height: 1.5;
-      resize: none;
-      min-height: 110px;
-      outline: none;
-    }
+    .composer { background: var(--glass-inner); border: 1px solid var(--border-light); border-radius: var(--radius-lg); padding: 0.85rem; display: flex; flex-direction: column; }
+    .composer:focus-within { border-color: var(--accent); background: rgba(255, 255, 255, 0.82); }
+    textarea { width: 100%; background: transparent; border: none; color: var(--text); font-size: 0.88rem; line-height: 1.5; resize: none; min-height: 105px; outline: none; }
     textarea::placeholder { color: var(--text-muted); }
 
-    .composer-footer {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-top: 0.65rem;
-      padding-top: 0.65rem;
-      border-top: 1px solid var(--border-subtle);
-      gap: 0.45rem;
-      flex-wrap: wrap;
-    }
+    .composer-footer { display: flex; justify-content: space-between; align-items: center; margin-top: 0.6rem; padding-top: 0.6rem; border-top: 1px solid var(--border-subtle); gap: 0.45rem; flex-wrap: wrap; }
 
-    .dropzone {
-      flex: 1;
-      min-height: 165px;
-      border: 1.5px dashed rgba(79, 70, 229, 0.28);
-      border-radius: var(--radius-lg);
-      background: rgba(255, 255, 255, 0.35);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 1.2rem;
-      cursor: pointer;
-      transition: all 0.2s ease;
-      gap: 0.4rem;
-    }
-    .dropzone:hover, .dropzone.dragover { border-color: var(--accent); background: rgba(255, 255, 255, 0.72); }
+    .dropzone { flex: 1; min-height: 160px; border: 1.5px dashed rgba(79, 70, 229, 0.28); border-radius: var(--radius-lg); background: rgba(255, 255, 255, 0.35); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 1.1rem; cursor: pointer; transition: all 0.2s ease; gap: 0.4rem; }
+    .dropzone:hover, .dropzone.dragover { border-color: var(--accent); background: rgba(255, 255, 255, 0.75); }
+    .dropzone-icon { width: 38px; height: 38px; border-radius: 11px; background: var(--accent-soft); display: grid; place-items: center; color: var(--accent); margin-bottom: 0.2rem; }
 
-    .dropzone-icon {
-      width: 40px;
-      height: 40px;
-      border-radius: 12px;
-      background: var(--accent-soft);
-      display: grid;
-      place-items: center;
-      color: var(--accent);
-      margin-bottom: 0.2rem;
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.35rem;
-      border: none;
-      border-radius: var(--radius-md);
-      padding: 0.5rem 0.85rem;
-      font-size: 0.78rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.16s ease;
-      white-space: nowrap;
-      flex-shrink: 0;
-    }
+    .btn { display: inline-flex; align-items: center; justify-content: center; border: none; border-radius: var(--radius-md); padding: 0.48rem 0.82rem; font-size: 0.78rem; font-weight: 600; cursor: pointer; transition: all 0.15s ease; white-space: nowrap; flex-shrink: 0; }
     .btn-primary { background: var(--accent); color: #fff; box-shadow: 0 4px 12px rgba(79, 70, 229, 0.22); }
-    .btn-primary:hover { background: var(--accent-hover); transform: translateY(-1px); }
-    .btn-ghost { background: #ffffff; color: var(--text-secondary); border: 1px solid var(--border-subtle); box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04); }
+    .btn-primary:hover { background: var(--accent-hover); }
+    .btn-ghost { background: #fff; color: var(--text-secondary); border: 1px solid var(--border-subtle); }
     .btn-ghost:hover { background: #f8fafc; color: var(--text); }
 
     .counter { font-size: 0.72rem; font-weight: 600; background: var(--accent-soft); color: var(--accent); padding: 0.14rem 0.55rem; border-radius: 999px; }
     .stream-list { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 0.75rem; padding-right: 0.2rem; }
-    .stream-list::-webkit-scrollbar { width: 4px; }
-    .stream-list::-webkit-scrollbar-thumb { background: rgba(15, 23, 42, 0.14); border-radius: 999px; }
+    .empty-state { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; color: var(--text-muted); padding: 2rem 1rem; font-size: 0.82rem; line-height: 1.5; }
 
-    .empty-state {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      color: var(--text-muted);
-      gap: 0.5rem;
-      padding: 2rem 1rem;
-      font-size: 0.82rem;
-      line-height: 1.55;
-    }
-
-    .beam-card {
-      background: var(--glass-card);
-      border: 1px solid var(--border-light);
-      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
-      border-radius: var(--radius-lg);
-      padding: 0.9rem 1rem;
-      display: flex;
-      flex-direction: column;
-      gap: 0.55rem;
-      animation: slideIn 0.2s ease-out;
-    }
-    @keyframes slideIn { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: translateY(0); } }
+    .beam-card { background: var(--glass-card); border: 1px solid var(--border-light); box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04); border-radius: var(--radius-lg); padding: 0.9rem 1rem; display: flex; flex-direction: column; gap: 0.55rem; }
     .beam-top { display: flex; justify-content: space-between; font-size: 0.7rem; color: var(--text-muted); }
     .beam-tag { font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; }
     .beam-tag.in { color: var(--emerald); }
@@ -321,7 +154,7 @@
         </div>
         <div id="status-pill" class="status-pill">
           <span class="status-dot"></span>
-          <span id="status-text">Bereit</span>
+          <span id="status-text">Starte...</span>
         </div>
       </div>
 
@@ -387,9 +220,7 @@
       </div>
     </section>
   </main>
-  <script type="module">
-    import { joinRoom } from "https://esm.sh";
-
+  <script>
     const statusPill = document.getElementById("status-pill");
     const statusText = document.getElementById("status-text");
     const myPinEl = document.getElementById("my-pin");
@@ -408,75 +239,97 @@
     const itemCounter = document.getElementById("item-counter");
     const clearBtn = document.getElementById("clear-btn");
 
+    const PREFIX = "pf-idrop-";
     const params = new URLSearchParams(window.location.search);
-    const activePin = params.get("pin") || String(Math.floor(1000 + Math.random() * 9000));
+    const targetPin = params.get("pin");
+    const myPin = String(Math.floor(1000 + Math.random() * 9000));
 
-    myPinEl.textContent = activePin;
-    const shareUrl = `${window.location.origin}${window.location.pathname}?pin=${activePin}`;
+    myPinEl.textContent = myPin;
+    const shareUrl = `${window.location.origin}${window.location.pathname}?pin=${myPin}`;
 
-    const qr = qrcode(0, "M");
-    qr.addData(shareUrl);
-    qr.make();
-    document.getElementById("qrcode").innerHTML = qr.createSvgTag({ scalable: true });
+    if (window.qrcode) {
+      const qr = qrcode(0, "M");
+      qr.addData(shareUrl);
+      qr.make();
+      document.getElementById("qrcode").innerHTML = qr.createSvgTag({ scalable: true });
+    }
 
-    let sendPayload = null;
-    let sendFile = null;
+    let conn = null;
     let count = 0;
 
-    function connectRoom(pin) {
-      const cleanPin = pin.trim();
-      if (cleanPin.length !== 4) return;
+    function setConnected(connection) {
+      conn = connection;
+      statusPill.classList.add("connected");
+      statusText.textContent = "Verbunden";
+      sendBody.classList.remove("disabled");
+      lockHint.textContent = "P2P aktiv";
+      lockHint.style.color = "var(--emerald)";
 
-      statusText.textContent = "Suche Gerät...";
-      const room = joinRoom({ appId: "professorfilou-instant-drop-v1" }, "room-" + cleanPin);
-
-      const [txText, rxText] = room.makeAction("text");
-      const [txFile, rxFile] = room.makeAction("file");
-      sendPayload = txText;
-      sendFile = txFile;
-
-      room.onPeerJoin(() => {
-        statusPill.classList.add("connected");
-        statusText.textContent = "Verbunden";
-        sendBody.classList.remove("disabled");
-        lockHint.textContent = "P2P aktiv";
-        lockHint.style.color = "var(--emerald)";
+      conn.on("data", (data) => {
+        if (data && data.type === "text") {
+          renderBeam({ direction: "in", type: "text", content: data.content });
+        } else if (data && data.type === "file") {
+          renderBeam({
+            direction: "in",
+            type: "file",
+            content: data.file,
+            fileName: data.fileName,
+            mimeType: data.mimeType
+          });
+        }
       });
 
-      room.onPeerLeave(() => {
+      conn.on("close", () => {
         statusPill.classList.remove("connected");
-        statusText.textContent = "Warte...";
+        statusText.textContent = "Getrennt";
         sendBody.classList.add("disabled");
-        lockHint.textContent = "Getrennt";
+        lockHint.textContent = "Verbindung getrennt";
         lockHint.style.color = "var(--text-muted)";
-      });
-
-      rxText((content) => {
-        renderBeam({ direction: "in", type: "text", content });
-      });
-
-      rxFile((buffer, peerId, meta) => {
-        renderBeam({
-          direction: "in",
-          type: "file",
-          content: buffer,
-          fileName: meta?.name || "datei",
-          mimeType: meta?.type || "application/octet-stream"
-        });
       });
     }
 
-    connectRoom(activePin);
+    let peer = null;
+    if (window.Peer) {
+      peer = new Peer(PREFIX + myPin, {
+        config: {
+          iceServers: [
+            { urls: "stun:://google.com" },
+            { urls: "stun:://google.com" }
+          ]
+        }
+      });
 
-    joinPinBtn.addEventListener("click", () => {
-      const p = joinPinInput.value.trim();
-      if (p.length === 4) {
-        window.location.href = `${window.location.origin}${window.location.pathname}?pin=${p}`;
-      }
-    });
+      peer.on("open", () => {
+        if (targetPin && targetPin.length === 4) {
+          joinPinInput.value = targetPin;
+          connectToPin(targetPin);
+        } else {
+          statusText.textContent = "Bereit";
+        }
+      });
 
+      peer.on("connection", (incoming) => {
+        incoming.on("open", () => setConnected(incoming));
+      });
+
+      peer.on("error", () => {
+        statusText.textContent = "Offline / Retry";
+      });
+    } else {
+      statusText.textContent = "Script blockiert";
+    }
+
+    function connectToPin(pin) {
+      const cleanPin = pin.trim();
+      if (!peer || cleanPin.length !== 4) return;
+      statusText.textContent = "Verbinde...";
+      const outgoing = peer.connect(PREFIX + cleanPin, { reliable: true });
+      outgoing.on("open", () => setConnected(outgoing));
+    }
+
+    joinPinBtn.addEventListener("click", () => connectToPin(joinPinInput.value));
     joinPinInput.addEventListener("keydown", (e) => {
-      if (e.key === "Enter") joinPinBtn.click();
+      if (e.key === "Enter") connectToPin(joinPinInput.value);
     });
 
     copyUrlBtn.addEventListener("click", () => {
@@ -550,49 +403,51 @@
       streamList.prepend(card);
     }
 
-    function handleSendText(val) {
+    function sendText(val) {
       const clean = val.trim();
-      if (!clean || !sendPayload) return;
-      sendPayload(clean);
+      if (!clean || !conn) return;
+      conn.send({ type: "text", content: clean });
       renderBeam({ direction: "out", type: "text", content: clean });
       textInput.value = "";
     }
 
     sendTextBtn.addEventListener("click", () => handleSendText(textInput.value));
+    function handleSendText(v) { sendText(v); }
+
     textInput.addEventListener("keydown", (e) => {
       if (e.key === "Enter" && !e.shiftKey) {
         e.preventDefault();
-        handleSendText(textInput.value);
+        sendText(textInput.value);
       }
     });
 
     pasteSendBtn.addEventListener("click", async () => {
       try {
         const clip = await navigator.clipboard.readText();
-        if (clip) handleSendText(clip);
+        if (clip) sendText(clip);
       } catch {
         textInput.focus();
       }
     });
 
-    async function handleSendFiles(files) {
-      if (!sendFile) return;
+    async function sendFiles(files) {
+      if (!conn) return;
       for (const file of files) {
         const buffer = await file.arrayBuffer();
         const mime = file.type || "application/octet-stream";
-        sendFile(buffer, null, { name: file.name, type: mime });
+        conn.send({ type: "file", file: buffer, fileName: file.name, mimeType: mime });
         renderBeam({ direction: "out", type: "file", content: buffer, fileName: file.name, mimeType: mime });
       }
     }
 
     dropzone.addEventListener("click", () => fileInput.click());
-    fileInput.addEventListener("change", (e) => handleSendFiles(e.target.files));
+    fileInput.addEventListener("change", (e) => sendFiles(e.target.files));
     dropzone.addEventListener("dragover", (e) => { e.preventDefault(); dropzone.classList.add("dragover"); });
     dropzone.addEventListener("dragleave", () => dropzone.classList.remove("dragover"));
     dropzone.addEventListener("drop", (e) => {
       e.preventDefault();
       dropzone.classList.remove("dragover");
-      handleSendFiles(e.dataTransfer.files);
+      sendFiles(e.dataTransfer.files);
     });
 
     clearBtn.addEventListener("click", () => {
