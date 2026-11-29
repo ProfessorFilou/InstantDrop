@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Instant-Drop · P2P Workspace</title>
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com"></script>
+  <script src="https://cloudflare.com"></script>
+  <style>
+    :root {
+      --bg: #07080b;
+      --surface: rgba(17, 19, 27, 0.82);
+      --surface-elevated: rgba(25, 28, 39, 0.92);
+      --border: rgba(255, 255, 255, 0.08);
+      --border-hover: rgba(255, 255, 255, 0.16);
+      --text: #f8fafc;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+      --accent: #6366f1;
+      --accent-glow: rgba(99, 102, 241, 0.25);
+      --emerald: #10b981;
+      --emerald-bg: rgba(16, 185, 129, 0.12);
+      --amber: #f59e0b;
+      --radius-xl: 20px;
+      --radius-lg: 14px;
+      --radius-md: 10px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 12% 18%, rgba(99, 102, 241, 0.14), transparent 36%),
+        radial-gradient(circle at 88% 82%, rgba(16, 185, 129, 0.09), transparent 38%);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+    }
+
+    .workspace {
+      width: 100%;
+      max-width: 1440px;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.25rem;
+      height: 640px;
+    }
+
+    @media (max-width: 680px) {
+      body { padding: 1rem; align-items: flex-start; }
+      .workspace { grid-template-columns: 1fr; height: auto; }
+    }
+
+    .block {
+      background: var(--surface);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      padding: 1.4rem;
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      height: 100%;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    }
+
+    .block-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 0.9rem;
+      margin-bottom: 1.1rem;
+      border-bottom: 1px solid var(--border);
+      gap: 0.5rem;
+    }
+
+    .block-title {
+      font-size: 0.92rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      white-space: nowrap;
+    }
+
+    .brand-icon {
+      width: 26px;
+      height: 26px;
+      border-radius: 7px;
+      background: linear-gradient(135deg, #6366f1, #8b5cf6);
+      display: grid;
+      place-items: center;
+      box-shadow: 0 4px 12px var(--accent-glow);
+      flex-shrink: 0;
+    }
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.28rem 0.65rem;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 500;
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text-secondary);
+      border: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    .status-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--amber); box-shadow: 0 0 8px var(--amber); }
+    .status-pill.connected { background: var(--emerald-bg); color: var(--emerald); border-color: rgba(16, 185, 129, 0.25); }
+    .status-pill.connected .status-dot { background: var(--emerald); box-shadow: 0 0 8px var(--emerald); }
+
+    .connect-body { flex: 1; display: flex; flex-direction: column; justify-content: space-between; gap: 1rem; }
+    .qr-wrap { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 0.75rem; }
+    .qr-frame { background: #fff; padding: 11px; border-radius: 14px; box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35); }
+    .hint-text { font-size: 0.8rem; color: var(--text-secondary); line-height: 1.4; }
+
+    .pin-box {
+      background: rgba(0, 0, 0, 0.32);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 0.85rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+
+    .pin-label { font-size: 0.7rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; font-weight: 600; }
+    .pin-display { font-size: 1.4rem; font-weight: 700; letter-spacing: 0.2em; color: var(--text); font-variant-numeric: tabular-nums; }
+    .pin-join-row { display: flex; gap: 0.45rem; }
+
+    .input-field {
+      width: 100%;
+      min-width: 0;
+      background: rgba(0, 0, 0, 0.4);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 0.48rem 0.7rem;
+      color: var(--text);
+      font-size: 0.82rem;
+      outline: none;
+    }
+    .input-field:focus { border-color: var(--accent); }
+
+    .send-body { flex: 1; display: flex; flex-direction: column; gap: 0.95rem; transition: opacity 0.25s ease; }
+    .send-body.disabled { opacity: 0.45; pointer-events: none; }
+
+    .composer {
+      background: rgba(0, 0, 0, 0.32);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 0.85rem;
+      display: flex;
+      flex-direction: column;
+    }
+    .composer:focus-within { border-color: var(--accent); }
+
+    textarea {
+      width: 100%;
+      background: transparent;
+      border: none;
+      color: var(--text);
+      font-size: 0.88rem;
+      line-height: 1.5;
+      resize: none;
+      min-height: 115px;
+      outline: none;
+    }
+    textarea::placeholder { color: var(--text-muted); }
+
+    .composer-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 0.6rem;
+      padding-top: 0.6rem;
+      border-top: 1px solid var(--border);
+      gap: 0.5rem;
+    }
+
+    .dropzone {
+      flex: 1;
+      min-height: 170px;
+      border: 1.5px dashed var(--border-hover);
+      border-radius: var(--radius-lg);
+      background: rgba(255, 255, 255, 0.015);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 1.2rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      gap: 0.4rem;
+    }
+    .dropzone:hover, .dropzone.dragover { border-color: var(--accent); background: rgba(99, 102, 241, 0.06); }
+
+    .dropzone-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.05);
+      display: grid;
+      place-items: center;
+      color: var(--text-secondary);
+      margin-bottom: 0.2rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      border: none;
+      border-radius: var(--radius-md);
+      padding: 0.5rem 0.85rem;
+      font-size: 0.8rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      white-space: nowrap;
+    }
+    .btn-primary { background: var(--accent); color: #fff; box-shadow: 0 4px 12px var(--accent-glow); }
+    .btn-primary:hover { background: #4f46e5; }
+    .btn-ghost { background: rgba(255, 255, 255, 0.05); color: var(--text-secondary); border: 1px solid var(--border); }
+    .btn-ghost:hover { background: rgba(255, 255, 255, 0.1); color: var(--text); }
+
+    .counter { font-size: 0.72rem; background: rgba(255, 255, 255, 0.07); color: var(--text-secondary); padding: 0.12rem 0.5rem; border-radius: 999px; }
+    .stream-list { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 0.75rem; padding-right: 0.2rem; }
+    .stream-list::-webkit-scrollbar { width: 5px; }
+    .stream-list::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.12); border-radius: 999px; }
+
+    .empty-state {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: var(--text-muted);
+      gap: 0.5rem;
+      padding: 2rem 1rem;
+      font-size: 0.82rem;
+      line-height: 1.5;
+    }
+
+    .beam-card {
+      background: var(--surface-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 0.9rem 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+      animation: slideIn 0.22s ease-out;
+    }
+
+    @keyframes slideIn { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: translateY(0); } }
+    .beam-top { display: flex; justify-content: space-between; font-size: 0.7rem; color: var(--text-muted); }
+    .beam-tag { font-weight: 600; text-transform: uppercase; letter-spacing: 0.03em; }
+    .beam-tag.in { color: var(--emerald); }
+    .beam-tag.out { color: #818cf8; }
+    .beam-content { font-size: 0.86rem; line-height: 1.5; word-break: break-word; white-space: pre-wrap; }
+    .beam-content a { color: #818cf8; text-decoration: none; border-bottom: 1px solid rgba(129, 140, 248, 0.4); }
+    .beam-img { max-width: 100%; max-height: 200px; border-radius: 10px; object-fit: cover; border: 1px solid var(--border); }
+    .beam-footer { display: flex; justify-content: flex-end; }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <main class="workspace">
+    <section class="block">
+      <div class="block-header">
+        <div class="block-title">
+          <div class="brand-icon">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+          </div>
+          <span>1 · Koppeln</span>
+        </div>
+        <div id="status-pill" class="status-pill">
+          <span class="status-dot"></span>
+          <span id="status-text">Warte...</span>
+        </div>
+      </div>
+
+      <div class="connect-body">
+        <div class="qr-wrap">
+          <div class="qr-frame">
+            <div id="qrcode"></div>
+          </div>
+          <p class="hint-text">Mit Handy-Kamera scannen oder Link öffnen.</p>
+          <button id="copy-url-btn" class="btn btn-ghost" style="width: 100%;">Direkt-Link kopieren</button>
+        </div>
+
+        <div class="pin-box">
+          <span class="pin-label">Deine Raum-PIN</span>
+          <div id="my-pin" class="pin-display">----</div>
+          <div class="pin-join-row">
+            <input type="text" id="join-pin-input" class="input-field" maxlength="4" placeholder="PIN eingeben" />
+            <button id="join-pin-btn" class="btn btn-primary">Verbinden</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="block-header">
+        <div class="block-title">
+          <span>2 · Beamen</span>
+        </div>
+        <span id="lock-hint" style="font-size:0.74rem; color:var(--text-muted);">Zuerst koppeln</span>
+      </div>
+
+      <div id="send-body" class="send-body disabled">
+        <div class="composer">
+          <textarea id="text-input" placeholder="Link, Notiz oder Code einfügen... (Enter zum Senden)"></textarea>
+          <div class="composer-footer">
+            <button id="paste-send-btn" class="btn btn-ghost">Clipboard Beam</button>
+            <button id="send-text-btn" class="btn btn-primary">Senden</button>
+          </div>
+        </div>
+
+        <div id="dropzone" class="dropzone">
+          <div class="dropzone-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+          </div>
+          <div style="font-size:0.86rem; font-weight:500;">Dateien oder Fotos</div>
+          <div style="font-size:0.74rem; color:var(--text-muted);">Hierher ziehen oder klicken</div>
+          <input type="file" id="file-input" class="hidden" multiple />
+        </div>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="block-header">
+        <div class="block-title">
+          <span>3 · Live-Stream</span>
+          <span id="item-counter" class="counter">0</span>
+        </div>
+        <button id="clear-btn" class="btn btn-ghost hidden" style="padding: 0.28rem 0.6rem; font-size: 0.72rem;">Leeren</button>
+      </div>
+
+      <div id="stream-list" class="stream-list">
+        <div id="empty-state" class="empty-state">
+          <p>Noch keine Übertragungen.<br>Gesendete Inhalte erscheinen hier live.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+  <script>
+    const PREFIX = "idrop-pin-";
+    const myPin = String(Math.floor(1000 + Math.random() * 9000));
+    const peer = new Peer(PREFIX + myPin);
+
+    const statusPill = document.getElementById("status-pill");
+    const statusText = document.getElementById("status-text");
+    const myPinEl = document.getElementById("my-pin");
+    const joinPinInput = document.getElementById("join-pin-input");
+    const joinPinBtn = document.getElementById("join-pin-btn");
+    const copyUrlBtn = document.getElementById("copy-url-btn");
+    const sendBody = document.getElementById("send-body");
+    const lockHint = document.getElementById("lock-hint");
+    const textInput = document.getElementById("text-input");
+    const sendTextBtn = document.getElementById("send-text-btn");
+    const pasteSendBtn = document.getElementById("paste-send-btn");
+    const dropzone = document.getElementById("dropzone");
+    const fileInput = document.getElementById("file-input");
+    const streamList = document.getElementById("stream-list");
+    const emptyState = document.getElementById("empty-state");
+    const itemCounter = document.getElementById("item-counter");
+    const clearBtn = document.getElementById("clear-btn");
+
+    const params = new URLSearchParams(window.location.search);
+    const autoConnectPin = params.get("pin");
+
+    let conn = null;
+    let count = 0;
+    let shareUrl = "";
+
+    function activateConnection(connection) {
+      conn = connection;
+      statusPill.classList.add("connected");
+      statusText.textContent = "Verbunden";
+      sendBody.classList.remove("disabled");
+      lockHint.textContent = "P2P aktiv";
+      lockHint.style.color = "var(--emerald)";
+
+      conn.on("data", (data) => {
+        if (data.type === "text") {
+          renderBeam({ direction: "in", type: "text", content: data.content });
+        } else if (data.type === "file") {
+          renderBeam({
+            direction: "in",
+            type: "file",
+            content: data.file,
+            fileName: data.fileName,
+            mimeType: data.mimeType
+          });
+        }
+      });
+
+      conn.on("close", () => {
+        statusPill.classList.remove("connected");
+        statusText.textContent = "Getrennt";
+        sendBody.classList.add("disabled");
+        lockHint.textContent = "Verbindung getrennt";
+        lockHint.style.color = "var(--text-muted)";
+      });
+    }
+
+    function connectToPin(pin) {
+      const cleanPin = pin.trim();
+      if (cleanPin.length !== 4) return;
+      statusText.textContent = "Verbinde...";
+      const outgoing = peer.connect(PREFIX + cleanPin, { reliable: true });
+      outgoing.on("open", () => activateConnection(outgoing));
+    }
+
+    peer.on("open", () => {
+      myPinEl.textContent = myPin;
+      shareUrl = `${window.location.origin}${window.location.pathname}?pin=${myPin}`;
+      new QRCode(document.getElementById("qrcode"), {
+        text: shareUrl,
+        width: 140,
+        height: 140,
+        colorDark: "#07080b",
+        colorLight: "#ffffff",
+        correctLevel: QRCode.CorrectLevel.M
+      });
+
+      if (autoConnectPin) {
+        joinPinInput.value = autoConnectPin;
+        connectToPin(autoConnectPin);
+      } else {
+        statusText.textContent = "Bereit";
+      }
+    });
+
+    peer.on("connection", (incoming) => {
+      incoming.on("open", () => activateConnection(incoming));
+    });
+
+    joinPinBtn.addEventListener("click", () => connectToPin(joinPinInput.value));
+    joinPinInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") connectToPin(joinPinInput.value);
+    });
+
+    copyUrlBtn.addEventListener("click", () => {
+      if (!shareUrl) return;
+      navigator.clipboard.writeText(shareUrl);
+      copyUrlBtn.textContent = "Link kopiert!";
+      setTimeout(() => (copyUrlBtn.textContent = "Direkt-Link kopieren"), 1500);
+    });
+
+    function renderBeam({ direction, type, content, fileName, mimeType }) {
+      emptyState.classList.add("hidden");
+      clearBtn.classList.remove("hidden");
+      count++;
+      itemCounter.textContent = count;
+
+      const card = document.createElement("div");
+      card.className = "beam-card";
+
+      const time = new Date().toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit" });
+      const top = document.createElement("div");
+      top.className = "beam-top";
+      top.innerHTML = `
+        <span class="beam-tag ${direction}">${direction === "in" ? "Empfangen" : "Gesendet"}</span>
+        <span>${time}</span>
+      `;
+      card.appendChild(top);
+
+      if (type === "text") {
+        const body = document.createElement("div");
+        body.className = "beam-content";
+        const trimmed = content.trim();
+        if (/^https?:\/\/\S+$/i.test(trimmed)) {
+          body.innerHTML = `<a href="${trimmed}" target="_blank" rel="noopener">${trimmed}</a>`;
+        } else {
+          body.textContent = content;
+        }
+        card.appendChild(body);
+
+        const footer = document.createElement("div");
+        footer.className = "beam-footer";
+        const copyBtn = document.createElement("button");
+        copyBtn.className = "btn btn-ghost";
+        copyBtn.style.cssText = "padding: 0.3rem 0.65rem; font-size: 0.74rem;";
+        copyBtn.textContent = "Kopieren";
+        copyBtn.onclick = () => {
+          navigator.clipboard.writeText(content);
+          copyBtn.textContent = "Kopiert";
+          setTimeout(() => (copyBtn.textContent = "Kopieren"), 1400);
+        };
+        footer.appendChild(copyBtn);
+        card.appendChild(footer);
+      } else if (type === "file") {
+        const blob = new Blob([content], { type: mimeType });
+        const url = URL.createObjectURL(blob);
+
+        if (mimeType.startsWith("image/")) {
+          const img = document.createElement("img");
+          img.src = url;
+          img.className = "beam-img";
+          card.appendChild(img);
+        }
+
+        const footer = document.createElement("div");
+        footer.className = "beam-footer";
+        const dl = document.createElement("a");
+        dl.href = url;
+        dl.download = fileName;
+        dl.className = "btn btn-ghost";
+        dl.style.cssText = "padding: 0.32rem 0.75rem; font-size: 0.75rem; text-decoration: none; color: #f8fafc;";
+        dl.textContent = `↓ ${fileName}`;
+        footer.appendChild(dl);
+        card.appendChild(footer);
+      }
+
+      streamList.prepend(card);
+    }
+
+    function sendText(val) {
+      const clean = val.trim();
+      if (!clean || !conn) return;
+      conn.send({ type: "text", content: clean });
+      renderBeam({ direction: "out", type: "text", content: clean });
+      textInput.value = "";
+    }
+
+    sendTextBtn.addEventListener("click", () => sendText(textInput.value));
+    textInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" && !e.shiftKey) {
+        e.preventDefault();
+        sendText(textInput.value);
+      }
+    });
+
+    pasteSendBtn.addEventListener("click", async () => {
+      try {
+        const clip = await navigator.clipboard.readText();
+        if (clip) sendText(clip);
+      } catch {
+        textInput.focus();
+      }
+    });
+
+    async function sendFiles(files) {
+      if (!conn) return;
+      for (const file of files) {
+        const buffer = await file.arrayBuffer();
+        const mime = file.type || "application/octet-stream";
+        conn.send({ type: "file", file: buffer, fileName: file.name, mimeType: mime });
+        renderBeam({ direction: "out", type: "file", content: buffer, fileName: file.name, mimeType: mime });
+      }
+    }
+
+    dropzone.addEventListener("click", () => fileInput.click());
+    fileInput.addEventListener("change", (e) => sendFiles(e.target.files));
+    dropzone.addEventListener("dragover", (e) => { e.preventDefault(); dropzone.classList.add("dragover"); });
+    dropzone.addEventListener("dragleave", () => dropzone.classList.remove("dragover"));
+    dropzone.addEventListener("drop", (e) => {
+      e.preventDefault();
+      dropzone.classList.remove("dragover");
+      sendFiles(e.dataTransfer.files);
+    });
+
+    clearBtn.addEventListener("click", () => {
+      streamList.innerHTML = "";
+      streamList.appendChild(emptyState);
+      emptyState.classList.remove("hidden");
+      clearBtn.classList.add("hidden");
+      count = 0;
+      itemCounter.textContent = "0";
+    });
+  </script>
+</body>
+</html>
