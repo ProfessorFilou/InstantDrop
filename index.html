@@ -3,30 +3,32 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Instant-Drop · P2P Workspace</title>
+  <title>Instant-Drop · Clean Glass</title>
   <link rel="preconnect" href="https://googleapis.com">
   <link rel="preconnect" href="https://gstatic.com" crossorigin>
   <link href="https://googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <script src="https://unpkg.com"></script>
-  <script src="https://cloudflare.com"></script>
+  <script src="https://jsdelivr.net"></script>
   <style>
     :root {
-      --bg: #07080b;
-      --surface: rgba(17, 19, 27, 0.82);
-      --surface-elevated: rgba(25, 28, 39, 0.92);
-      --border: rgba(255, 255, 255, 0.08);
-      --border-hover: rgba(255, 255, 255, 0.16);
-      --text: #f8fafc;
-      --text-secondary: #94a3b8;
-      --text-muted: #64748b;
-      --accent: #6366f1;
-      --accent-glow: rgba(99, 102, 241, 0.25);
-      --emerald: #10b981;
-      --emerald-bg: rgba(16, 185, 129, 0.12);
-      --amber: #f59e0b;
-      --radius-xl: 20px;
-      --radius-lg: 14px;
-      --radius-md: 10px;
+      --bg-base: #eef2f7;
+      --glass: rgba(255, 255, 255, 0.68);
+      --glass-inner: rgba(255, 255, 255, 0.55);
+      --glass-card: rgba(255, 255, 255, 0.85);
+      --border-light: rgba(255, 255, 255, 0.85);
+      --border-subtle: rgba(15, 23, 42, 0.08);
+      --text: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #94a3b8;
+      --accent: #4f46e5;
+      --accent-hover: #4338ca;
+      --accent-soft: rgba(79, 70, 229, 0.1);
+      --emerald: #059669;
+      --emerald-bg: rgba(16, 185, 129, 0.14);
+      --amber: #d97706;
+      --amber-bg: rgba(245, 158, 11, 0.12);
+      --radius-xl: 26px;
+      --radius-lg: 16px;
+      --radius-md: 11px;
     }
 
     * {
@@ -38,138 +40,159 @@
     }
 
     body {
-      background-color: var(--bg);
+      background-color: var(--bg-base);
       background-image:
-        radial-gradient(circle at 12% 18%, rgba(99, 102, 241, 0.14), transparent 36%),
-        radial-gradient(circle at 88% 82%, rgba(16, 185, 129, 0.09), transparent 38%);
+        radial-gradient(at 10% 15%, rgba(199, 210, 254, 0.75) 0px, transparent 50%),
+        radial-gradient(at 88% 12%, rgba(186, 230, 253, 0.7) 0px, transparent 48%),
+        radial-gradient(at 75% 88%, rgba(221, 214, 254, 0.65) 0px, transparent 50%),
+        radial-gradient(at 18% 85%, rgba(209, 250, 229, 0.55) 0px, transparent 45%);
       color: var(--text);
       min-height: 100vh;
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 1.5rem;
+      padding: 1.75rem;
     }
 
     .workspace {
       width: 100%;
-      max-width: 1440px;
+      max-width: 1340px;
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 1.25rem;
-      height: 640px;
+      gap: 1.35rem;
+      height: 620px;
     }
 
-    @media (max-width: 680px) {
+    @media (max-width: 720px) {
       body { padding: 1rem; align-items: flex-start; }
       .workspace { grid-template-columns: 1fr; height: auto; }
     }
 
     .block {
-      background: var(--surface);
-      backdrop-filter: blur(24px);
-      -webkit-backdrop-filter: blur(24px);
-      border: 1px solid var(--border);
+      background: var(--glass);
+      backdrop-filter: blur(32px) saturate(160%);
+      -webkit-backdrop-filter: blur(32px) saturate(160%);
+      border: 1px solid var(--border-light);
+      box-shadow:
+        0 20px 50px rgba(15, 23, 42, 0.06),
+        0 1px 3px rgba(15, 23, 42, 0.04),
+        inset 0 1px 0 rgba(255, 255, 255, 0.9);
       border-radius: var(--radius-xl);
-      padding: 1.4rem;
+      padding: 1.45rem;
       display: flex;
       flex-direction: column;
       min-width: 0;
       height: 100%;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
     }
 
     .block-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding-bottom: 0.9rem;
-      margin-bottom: 1.1rem;
-      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.95rem;
+      margin-bottom: 1.15rem;
+      border-bottom: 1px solid var(--border-subtle);
       gap: 0.5rem;
     }
 
     .block-title {
       font-size: 0.92rem;
       font-weight: 600;
-      letter-spacing: -0.01em;
+      letter-spacing: -0.015em;
+      color: var(--text);
       display: flex;
       align-items: center;
-      gap: 0.5rem;
+      gap: 0.55rem;
       white-space: nowrap;
     }
 
     .brand-icon {
-      width: 26px;
-      height: 26px;
-      border-radius: 7px;
-      background: linear-gradient(135deg, #6366f1, #8b5cf6);
+      width: 28px;
+      height: 28px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, #4f46e5, #6366f1);
       display: grid;
       place-items: center;
-      box-shadow: 0 4px 12px var(--accent-glow);
+      box-shadow: 0 6px 14px rgba(79, 70, 229, 0.25);
       flex-shrink: 0;
     }
     .status-pill {
       display: inline-flex;
       align-items: center;
       gap: 0.4rem;
-      padding: 0.28rem 0.65rem;
+      padding: 0.28rem 0.7rem;
       border-radius: 999px;
-      font-size: 0.74rem;
-      font-weight: 500;
-      background: rgba(255, 255, 255, 0.05);
-      color: var(--text-secondary);
-      border: 1px solid var(--border);
+      font-size: 0.73rem;
+      font-weight: 600;
+      background: var(--amber-bg);
+      color: var(--amber);
       white-space: nowrap;
     }
 
-    .status-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--amber); box-shadow: 0 0 8px var(--amber); }
-    .status-pill.connected { background: var(--emerald-bg); color: var(--emerald); border-color: rgba(16, 185, 129, 0.25); }
-    .status-pill.connected .status-dot { background: var(--emerald); box-shadow: 0 0 8px var(--emerald); }
+    .status-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--amber); }
+    .status-pill.connected { background: var(--emerald-bg); color: var(--emerald); }
+    .status-pill.connected .status-dot { background: var(--emerald); }
 
     .connect-body { flex: 1; display: flex; flex-direction: column; justify-content: space-between; gap: 1rem; }
-    .qr-wrap { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 0.75rem; }
-    .qr-frame { background: #fff; padding: 11px; border-radius: 14px; box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35); }
-    .hint-text { font-size: 0.8rem; color: var(--text-secondary); line-height: 1.4; }
+    .qr-wrap { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 0.85rem; }
+
+    .qr-frame {
+      background: #ffffff;
+      padding: 13px;
+      border-radius: 18px;
+      border: 1px solid var(--border-subtle);
+      box-shadow: 0 10px 26px rgba(15, 23, 42, 0.06);
+      display: grid;
+      place-items: center;
+      min-width: 154px;
+      min-height: 154px;
+    }
+    .qr-frame svg { display: block; width: 128px; height: 128px; }
+
+    .hint-text { font-size: 0.8rem; color: var(--text-secondary); line-height: 1.45; max-width: 235px; }
 
     .pin-box {
-      background: rgba(0, 0, 0, 0.32);
-      border: 1px solid var(--border);
+      background: var(--glass-inner);
+      border: 1px solid var(--border-light);
+      box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.03);
       border-radius: var(--radius-lg);
-      padding: 0.85rem;
+      padding: 0.9rem;
       display: flex;
       flex-direction: column;
-      gap: 0.55rem;
+      gap: 0.5rem;
     }
 
-    .pin-label { font-size: 0.7rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; font-weight: 600; }
-    .pin-display { font-size: 1.4rem; font-weight: 700; letter-spacing: 0.2em; color: var(--text); font-variant-numeric: tabular-nums; }
-    .pin-join-row { display: flex; gap: 0.45rem; }
+    .pin-label { font-size: 0.68rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.06em; font-weight: 600; }
+    .pin-display { font-size: 1.4rem; font-weight: 700; letter-spacing: 0.22em; color: var(--text); font-variant-numeric: tabular-nums; }
+    .pin-join-row { display: flex; gap: 0.45rem; margin-top: 0.15rem; }
 
     .input-field {
-      width: 100%;
+      flex: 1;
       min-width: 0;
-      background: rgba(0, 0, 0, 0.4);
-      border: 1px solid var(--border);
+      background: #ffffff;
+      border: 1px solid var(--border-subtle);
       border-radius: var(--radius-md);
-      padding: 0.48rem 0.7rem;
+      padding: 0.48rem 0.72rem;
       color: var(--text);
       font-size: 0.82rem;
       outline: none;
+      transition: border-color 0.15s;
     }
     .input-field:focus { border-color: var(--accent); }
 
     .send-body { flex: 1; display: flex; flex-direction: column; gap: 0.95rem; transition: opacity 0.25s ease; }
-    .send-body.disabled { opacity: 0.45; pointer-events: none; }
+    .send-body.disabled { opacity: 0.48; pointer-events: none; }
 
     .composer {
-      background: rgba(0, 0, 0, 0.32);
-      border: 1px solid var(--border);
+      background: var(--glass-inner);
+      border: 1px solid var(--border-light);
       border-radius: var(--radius-lg);
-      padding: 0.85rem;
+      padding: 0.9rem;
       display: flex;
       flex-direction: column;
+      box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.03);
     }
-    .composer:focus-within { border-color: var(--accent); }
+    .composer:focus-within { border-color: var(--accent); background: rgba(255, 255, 255, 0.78); }
 
     textarea {
       width: 100%;
@@ -179,7 +202,7 @@
       font-size: 0.88rem;
       line-height: 1.5;
       resize: none;
-      min-height: 115px;
+      min-height: 110px;
       outline: none;
     }
     textarea::placeholder { color: var(--text-muted); }
@@ -188,18 +211,19 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-top: 0.6rem;
-      padding-top: 0.6rem;
-      border-top: 1px solid var(--border);
-      gap: 0.5rem;
+      margin-top: 0.65rem;
+      padding-top: 0.65rem;
+      border-top: 1px solid var(--border-subtle);
+      gap: 0.45rem;
+      flex-wrap: wrap;
     }
 
     .dropzone {
       flex: 1;
-      min-height: 170px;
-      border: 1.5px dashed var(--border-hover);
+      min-height: 165px;
+      border: 1.5px dashed rgba(79, 70, 229, 0.28);
       border-radius: var(--radius-lg);
-      background: rgba(255, 255, 255, 0.015);
+      background: rgba(255, 255, 255, 0.35);
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -210,16 +234,16 @@
       transition: all 0.2s ease;
       gap: 0.4rem;
     }
-    .dropzone:hover, .dropzone.dragover { border-color: var(--accent); background: rgba(99, 102, 241, 0.06); }
+    .dropzone:hover, .dropzone.dragover { border-color: var(--accent); background: rgba(255, 255, 255, 0.72); }
 
     .dropzone-icon {
-      width: 36px;
-      height: 36px;
-      border-radius: 10px;
-      background: rgba(255, 255, 255, 0.05);
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: var(--accent-soft);
       display: grid;
       place-items: center;
-      color: var(--text-secondary);
+      color: var(--accent);
       margin-bottom: 0.2rem;
     }
 
@@ -227,25 +251,26 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 0.4rem;
+      gap: 0.35rem;
       border: none;
       border-radius: var(--radius-md);
       padding: 0.5rem 0.85rem;
-      font-size: 0.8rem;
-      font-weight: 500;
+      font-size: 0.78rem;
+      font-weight: 600;
       cursor: pointer;
       transition: all 0.16s ease;
       white-space: nowrap;
+      flex-shrink: 0;
     }
-    .btn-primary { background: var(--accent); color: #fff; box-shadow: 0 4px 12px var(--accent-glow); }
-    .btn-primary:hover { background: #4f46e5; }
-    .btn-ghost { background: rgba(255, 255, 255, 0.05); color: var(--text-secondary); border: 1px solid var(--border); }
-    .btn-ghost:hover { background: rgba(255, 255, 255, 0.1); color: var(--text); }
+    .btn-primary { background: var(--accent); color: #fff; box-shadow: 0 4px 12px rgba(79, 70, 229, 0.22); }
+    .btn-primary:hover { background: var(--accent-hover); transform: translateY(-1px); }
+    .btn-ghost { background: #ffffff; color: var(--text-secondary); border: 1px solid var(--border-subtle); box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04); }
+    .btn-ghost:hover { background: #f8fafc; color: var(--text); }
 
-    .counter { font-size: 0.72rem; background: rgba(255, 255, 255, 0.07); color: var(--text-secondary); padding: 0.12rem 0.5rem; border-radius: 999px; }
+    .counter { font-size: 0.72rem; font-weight: 600; background: var(--accent-soft); color: var(--accent); padding: 0.14rem 0.55rem; border-radius: 999px; }
     .stream-list { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 0.75rem; padding-right: 0.2rem; }
-    .stream-list::-webkit-scrollbar { width: 5px; }
-    .stream-list::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.12); border-radius: 999px; }
+    .stream-list::-webkit-scrollbar { width: 4px; }
+    .stream-list::-webkit-scrollbar-thumb { background: rgba(15, 23, 42, 0.14); border-radius: 999px; }
 
     .empty-state {
       flex: 1;
@@ -258,28 +283,28 @@
       gap: 0.5rem;
       padding: 2rem 1rem;
       font-size: 0.82rem;
-      line-height: 1.5;
+      line-height: 1.55;
     }
 
     .beam-card {
-      background: var(--surface-elevated);
-      border: 1px solid var(--border);
+      background: var(--glass-card);
+      border: 1px solid var(--border-light);
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
       border-radius: var(--radius-lg);
       padding: 0.9rem 1rem;
       display: flex;
       flex-direction: column;
       gap: 0.55rem;
-      animation: slideIn 0.22s ease-out;
+      animation: slideIn 0.2s ease-out;
     }
-
     @keyframes slideIn { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: translateY(0); } }
     .beam-top { display: flex; justify-content: space-between; font-size: 0.7rem; color: var(--text-muted); }
-    .beam-tag { font-weight: 600; text-transform: uppercase; letter-spacing: 0.03em; }
+    .beam-tag { font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; }
     .beam-tag.in { color: var(--emerald); }
-    .beam-tag.out { color: #818cf8; }
-    .beam-content { font-size: 0.86rem; line-height: 1.5; word-break: break-word; white-space: pre-wrap; }
-    .beam-content a { color: #818cf8; text-decoration: none; border-bottom: 1px solid rgba(129, 140, 248, 0.4); }
-    .beam-img { max-width: 100%; max-height: 200px; border-radius: 10px; object-fit: cover; border: 1px solid var(--border); }
+    .beam-tag.out { color: var(--accent); }
+    .beam-content { font-size: 0.86rem; line-height: 1.5; color: var(--text); word-break: break-word; white-space: pre-wrap; }
+    .beam-content a { color: var(--accent); text-decoration: none; font-weight: 500; border-bottom: 1px solid rgba(79, 70, 229, 0.35); }
+    .beam-img { max-width: 100%; max-height: 200px; border-radius: 10px; object-fit: cover; border: 1px solid var(--border-subtle); }
     .beam-footer { display: flex; justify-content: flex-end; }
     .hidden { display: none !important; }
   </style>
@@ -292,28 +317,26 @@
           <div class="brand-icon">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
           </div>
-          <span>1 · Koppeln</span>
+          <span>Koppeln</span>
         </div>
         <div id="status-pill" class="status-pill">
           <span class="status-dot"></span>
-          <span id="status-text">Warte...</span>
+          <span id="status-text">Bereit</span>
         </div>
       </div>
 
       <div class="connect-body">
         <div class="qr-wrap">
-          <div class="qr-frame">
-            <div id="qrcode"></div>
-          </div>
-          <p class="hint-text">Mit Handy-Kamera scannen oder Link öffnen.</p>
+          <div id="qrcode" class="qr-frame"></div>
+          <p class="hint-text">Mit der Kamera scannen oder Direkt-Link öffnen.</p>
           <button id="copy-url-btn" class="btn btn-ghost" style="width: 100%;">Direkt-Link kopieren</button>
         </div>
 
         <div class="pin-box">
-          <span class="pin-label">Deine Raum-PIN</span>
+          <span class="pin-label">Raum-PIN</span>
           <div id="my-pin" class="pin-display">----</div>
           <div class="pin-join-row">
-            <input type="text" id="join-pin-input" class="input-field" maxlength="4" placeholder="PIN eingeben" />
+            <input type="text" id="join-pin-input" class="input-field" inputmode="numeric" maxlength="4" placeholder="PIN eingeben" />
             <button id="join-pin-btn" class="btn btn-primary">Verbinden</button>
           </div>
         </div>
@@ -323,16 +346,16 @@
     <section class="block">
       <div class="block-header">
         <div class="block-title">
-          <span>2 · Beamen</span>
+          <span>Beamen</span>
         </div>
-        <span id="lock-hint" style="font-size:0.74rem; color:var(--text-muted);">Zuerst koppeln</span>
+        <span id="lock-hint" style="font-size:0.73rem; color:var(--text-muted); font-weight:500;">Zuerst koppeln</span>
       </div>
 
       <div id="send-body" class="send-body disabled">
         <div class="composer">
-          <textarea id="text-input" placeholder="Link, Notiz oder Code einfügen... (Enter zum Senden)"></textarea>
+          <textarea id="text-input" placeholder="Link, Notiz oder Code einfügen..."></textarea>
           <div class="composer-footer">
-            <button id="paste-send-btn" class="btn btn-ghost">Clipboard Beam</button>
+            <button id="paste-send-btn" class="btn btn-ghost">Clipboard</button>
             <button id="send-text-btn" class="btn btn-primary">Senden</button>
           </div>
         </div>
@@ -341,8 +364,8 @@
           <div class="dropzone-icon">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
           </div>
-          <div style="font-size:0.86rem; font-weight:500;">Dateien oder Fotos</div>
-          <div style="font-size:0.74rem; color:var(--text-muted);">Hierher ziehen oder klicken</div>
+          <div style="font-size:0.86rem; font-weight:600; color:var(--text);">Dateien oder Fotos</div>
+          <div style="font-size:0.74rem; color:var(--text-secondary);">Hierher ziehen oder klicken</div>
           <input type="file" id="file-input" class="hidden" multiple />
         </div>
       </div>
@@ -351,10 +374,10 @@
     <section class="block">
       <div class="block-header">
         <div class="block-title">
-          <span>3 · Live-Stream</span>
+          <span>Live-Stream</span>
           <span id="item-counter" class="counter">0</span>
         </div>
-        <button id="clear-btn" class="btn btn-ghost hidden" style="padding: 0.28rem 0.6rem; font-size: 0.72rem;">Leeren</button>
+        <button id="clear-btn" class="btn btn-ghost hidden" style="padding: 0.26rem 0.6rem; font-size: 0.72rem;">Leeren</button>
       </div>
 
       <div id="stream-list" class="stream-list">
@@ -364,10 +387,8 @@
       </div>
     </section>
   </main>
-  <script>
-    const PREFIX = "idrop-pin-";
-    const myPin = String(Math.floor(1000 + Math.random() * 9000));
-    const peer = new Peer(PREFIX + myPin);
+  <script type="module">
+    import { joinRoom } from "https://esm.sh";
 
     const statusPill = document.getElementById("status-pill");
     const statusText = document.getElementById("status-text");
@@ -388,82 +409,77 @@
     const clearBtn = document.getElementById("clear-btn");
 
     const params = new URLSearchParams(window.location.search);
-    const autoConnectPin = params.get("pin");
+    const activePin = params.get("pin") || String(Math.floor(1000 + Math.random() * 9000));
 
-    let conn = null;
+    myPinEl.textContent = activePin;
+    const shareUrl = `${window.location.origin}${window.location.pathname}?pin=${activePin}`;
+
+    const qr = qrcode(0, "M");
+    qr.addData(shareUrl);
+    qr.make();
+    document.getElementById("qrcode").innerHTML = qr.createSvgTag({ scalable: true });
+
+    let sendPayload = null;
+    let sendFile = null;
     let count = 0;
-    let shareUrl = "";
 
-    function activateConnection(connection) {
-      conn = connection;
-      statusPill.classList.add("connected");
-      statusText.textContent = "Verbunden";
-      sendBody.classList.remove("disabled");
-      lockHint.textContent = "P2P aktiv";
-      lockHint.style.color = "var(--emerald)";
-
-      conn.on("data", (data) => {
-        if (data.type === "text") {
-          renderBeam({ direction: "in", type: "text", content: data.content });
-        } else if (data.type === "file") {
-          renderBeam({
-            direction: "in",
-            type: "file",
-            content: data.file,
-            fileName: data.fileName,
-            mimeType: data.mimeType
-          });
-        }
-      });
-
-      conn.on("close", () => {
-        statusPill.classList.remove("connected");
-        statusText.textContent = "Getrennt";
-        sendBody.classList.add("disabled");
-        lockHint.textContent = "Verbindung getrennt";
-        lockHint.style.color = "var(--text-muted)";
-      });
-    }
-
-    function connectToPin(pin) {
+    function connectRoom(pin) {
       const cleanPin = pin.trim();
       if (cleanPin.length !== 4) return;
-      statusText.textContent = "Verbinde...";
-      const outgoing = peer.connect(PREFIX + cleanPin, { reliable: true });
-      outgoing.on("open", () => activateConnection(outgoing));
-    }
 
-    peer.on("open", () => {
-      myPinEl.textContent = myPin;
-      shareUrl = `${window.location.origin}${window.location.pathname}?pin=${myPin}`;
-      new QRCode(document.getElementById("qrcode"), {
-        text: shareUrl,
-        width: 140,
-        height: 140,
-        colorDark: "#07080b",
-        colorLight: "#ffffff",
-        correctLevel: QRCode.CorrectLevel.M
+      statusText.textContent = "Suche Gerät...";
+      const room = joinRoom({ appId: "professorfilou-instant-drop-v1" }, "room-" + cleanPin);
+
+      const [txText, rxText] = room.makeAction("text");
+      const [txFile, rxFile] = room.makeAction("file");
+      sendPayload = txText;
+      sendFile = txFile;
+
+      room.onPeerJoin(() => {
+        statusPill.classList.add("connected");
+        statusText.textContent = "Verbunden";
+        sendBody.classList.remove("disabled");
+        lockHint.textContent = "P2P aktiv";
+        lockHint.style.color = "var(--emerald)";
       });
 
-      if (autoConnectPin) {
-        joinPinInput.value = autoConnectPin;
-        connectToPin(autoConnectPin);
-      } else {
-        statusText.textContent = "Bereit";
+      room.onPeerLeave(() => {
+        statusPill.classList.remove("connected");
+        statusText.textContent = "Warte...";
+        sendBody.classList.add("disabled");
+        lockHint.textContent = "Getrennt";
+        lockHint.style.color = "var(--text-muted)";
+      });
+
+      rxText((content) => {
+        renderBeam({ direction: "in", type: "text", content });
+      });
+
+      rxFile((buffer, peerId, meta) => {
+        renderBeam({
+          direction: "in",
+          type: "file",
+          content: buffer,
+          fileName: meta?.name || "datei",
+          mimeType: meta?.type || "application/octet-stream"
+        });
+      });
+    }
+
+    connectRoom(activePin);
+
+    joinPinBtn.addEventListener("click", () => {
+      const p = joinPinInput.value.trim();
+      if (p.length === 4) {
+        window.location.href = `${window.location.origin}${window.location.pathname}?pin=${p}`;
       }
     });
 
-    peer.on("connection", (incoming) => {
-      incoming.on("open", () => activateConnection(incoming));
-    });
-
-    joinPinBtn.addEventListener("click", () => connectToPin(joinPinInput.value));
     joinPinInput.addEventListener("keydown", (e) => {
-      if (e.key === "Enter") connectToPin(joinPinInput.value);
+      if (e.key === "Enter") joinPinBtn.click();
     });
 
     copyUrlBtn.addEventListener("click", () => {
-      if (!shareUrl) return;
       navigator.clipboard.writeText(shareUrl);
       copyUrlBtn.textContent = "Link kopiert!";
       setTimeout(() => (copyUrlBtn.textContent = "Direkt-Link kopieren"), 1500);
@@ -481,10 +497,7 @@
       const time = new Date().toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit" });
       const top = document.createElement("div");
       top.className = "beam-top";
-      top.innerHTML = `
-        <span class="beam-tag ${direction}">${direction === "in" ? "Empfangen" : "Gesendet"}</span>
-        <span>${time}</span>
-      `;
+      top.innerHTML = `<span class="beam-tag ${direction}">${direction === "in" ? "Empfangen" : "Gesendet"}</span><span>${time}</span>`;
       card.appendChild(top);
 
       if (type === "text") {
@@ -528,7 +541,7 @@
         dl.href = url;
         dl.download = fileName;
         dl.className = "btn btn-ghost";
-        dl.style.cssText = "padding: 0.32rem 0.75rem; font-size: 0.75rem; text-decoration: none; color: #f8fafc;";
+        dl.style.cssText = "padding: 0.32rem 0.75rem; font-size: 0.75rem; text-decoration: none; color: var(--text);";
         dl.textContent = `↓ ${fileName}`;
         footer.appendChild(dl);
         card.appendChild(footer);
@@ -537,49 +550,49 @@
       streamList.prepend(card);
     }
 
-    function sendText(val) {
+    function handleSendText(val) {
       const clean = val.trim();
-      if (!clean || !conn) return;
-      conn.send({ type: "text", content: clean });
+      if (!clean || !sendPayload) return;
+      sendPayload(clean);
       renderBeam({ direction: "out", type: "text", content: clean });
       textInput.value = "";
     }
 
-    sendTextBtn.addEventListener("click", () => sendText(textInput.value));
+    sendTextBtn.addEventListener("click", () => handleSendText(textInput.value));
     textInput.addEventListener("keydown", (e) => {
       if (e.key === "Enter" && !e.shiftKey) {
         e.preventDefault();
-        sendText(textInput.value);
+        handleSendText(textInput.value);
       }
     });
 
     pasteSendBtn.addEventListener("click", async () => {
       try {
         const clip = await navigator.clipboard.readText();
-        if (clip) sendText(clip);
+        if (clip) handleSendText(clip);
       } catch {
         textInput.focus();
       }
     });
 
-    async function sendFiles(files) {
-      if (!conn) return;
+    async function handleSendFiles(files) {
+      if (!sendFile) return;
       for (const file of files) {
         const buffer = await file.arrayBuffer();
         const mime = file.type || "application/octet-stream";
-        conn.send({ type: "file", file: buffer, fileName: file.name, mimeType: mime });
+        sendFile(buffer, null, { name: file.name, type: mime });
         renderBeam({ direction: "out", type: "file", content: buffer, fileName: file.name, mimeType: mime });
       }
     }
 
     dropzone.addEventListener("click", () => fileInput.click());
-    fileInput.addEventListener("change", (e) => sendFiles(e.target.files));
+    fileInput.addEventListener("change", (e) => handleSendFiles(e.target.files));
     dropzone.addEventListener("dragover", (e) => { e.preventDefault(); dropzone.classList.add("dragover"); });
     dropzone.addEventListener("dragleave", () => dropzone.classList.remove("dragover"));
     dropzone.addEventListener("drop", (e) => {
       e.preventDefault();
       dropzone.classList.remove("dragover");
-      sendFiles(e.dataTransfer.files);
+      handleSendFiles(e.dataTransfer.files);
     });
 
     clearBtn.addEventListener("click", () => {
